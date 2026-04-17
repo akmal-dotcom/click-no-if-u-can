@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Message for you 💕</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: linear-gradient(to right, #ffd6e0, #ffe6f0);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .wrapper {
+        text-align: center;
+    }
+
+    h2 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
+
+    .name {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 200px;
+        border-radius: 10px;
+    }
+
+    .btn-group {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    .yes-btn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    .no-btn {
+        background-color: #ccc;
+        position: absolute;
+    }
+
+    .yes-btn:hover {
+        background-color: #ff1f4d;
+        transform: scale(1.05);
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #333;
+    }
+
+    .heart {
+        position: absolute;
+        top: -10px;
+        color: #ff4d6d;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <h2>You like me?</h2>
+
+    <!-- 💖 NAMA ADD -->
+    <div class="name">For NUR BATRISYA BINTI SHAHIDAN 💕</div>
+
+    <img src="https://raw.githubusercontent.com/DzarelDeveloper/Img/main/gifyou.webp">
+
+    <div class="btn-group">
+        <button class="yes-btn" onclick="yesClick()">Yes 💖</button>
+        <button class="no-btn" id="noBtn">No 💔</button>
+    </div>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function yesClick() {
+        document.getElementById("message").innerHTML =
+        "Yayyy 🥺💖 I like you too, NUR BATRISYA BINTI SHAHIDAN 🤍";
+
+        createHearts();
+    }
+
+    function createHearts() {
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💗";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
